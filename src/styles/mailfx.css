@@ -1,0 +1,38 @@
+/* ===== Animações de e-mail: envelope + caneta e carta-foguete ===== */
+.mfx { position: fixed; inset: 0; z-index: 160; overflow: hidden; cursor: pointer; }
+.mfx-dim { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70% 60% at 50% 45%, rgba(40, 26, 92, 0.78), rgba(4, 5, 12, 0.92)); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+
+/* --- envelope --- */
+.mfx-flyer { position: absolute; left: 50%; top: 50%; width: 220px; height: 150px; margin: -75px 0 0 -110px; perspective: 800px; }
+.mfx-flyer > * { position: absolute; }
+.env-glow { inset: -70px; border-radius: 50%; background: radial-gradient(circle, rgba(139, 92, 246, 0.55), rgba(34, 211, 238, 0.18) 45%, transparent 70%); opacity: 0; }
+.env-back { inset: 0; z-index: 1; opacity: 0; border-radius: 12px; background: linear-gradient(160deg, #4338ca, #2e1f7a); box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.7); }
+.env-paper { left: 15px; top: 11px; width: 190px; height: 128px; z-index: 2; border-radius: 6px; background: linear-gradient(180deg, #fffef9, #efeaff); box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.5); }
+.env-paper::before { content: ''; position: absolute; inset: 16px 0 0; border-radius: inherit; background: repeating-linear-gradient(180deg, transparent 0 17px, rgba(99, 102, 241, 0.16) 17px 18px); }
+.env-front { inset: 0; z-index: 3; opacity: 0; border-radius: 12px; background: linear-gradient(180deg, #7c6cf2, #5b4bd6); clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
+.env-flap { left: 0; right: 0; top: 0; height: 93px; z-index: 4; opacity: 0; transform-origin: 50% 0; background: linear-gradient(180deg, #a99bff, #7c6cf2); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+.mfx-clone { left: 0; top: 0; width: 220px; height: 220px; margin-top: -35px; z-index: 9; user-select: none; }
+
+.paper-text { position: absolute; left: 14px; top: 50%; margin-top: -9px; font: italic 500 11px/18px var(--font-body); color: #2a2550; white-space: nowrap; clip-path: inset(-4px 100% -4px 0); }
+.mfx-pen { position: absolute; left: 14px; top: calc(50% + 5px); width: 0; height: 0; }
+.mfx-pen-in { position: absolute; left: -6.4px; top: -27.6px; width: 34px; height: 34px; opacity: 0; transform-origin: 6.4px 27.6px; }
+.mfx-pen-in img { width: 34px; height: 34px; display: block; filter: drop-shadow(1px 3px 2px rgba(0, 0, 0, 0.35)); user-select: none; }
+
+/* --- carta-foguete --- */
+.rk-fly { position: absolute; left: 0; top: 0; width: 84px; height: 114px; margin: -57px 0 0 -42px; opacity: 0; }
+.rk-body { position: relative; z-index: 3; width: 84px; height: 114px; display: block; user-select: none; filter: drop-shadow(0 6px 14px rgba(139, 92, 246, 0.6)); }
+.rk-flame { position: absolute; z-index: 2; left: 50%; top: 100%; width: 46px; height: 92px; margin: -12px 0 0 -23px; transform-origin: 50% 0; }
+.rk-flame i { position: absolute; left: 50%; top: 0; transform-origin: 50% 0; border-radius: 50% 50% 50% 50% / 14% 14% 86% 86%; }
+.rk-flame .f1 { width: 46px; height: 92px; margin-left: -23px; background: linear-gradient(180deg, #f97316, rgba(249, 115, 22, 0.55) 55%, transparent); filter: blur(2px); animation: flameFlick 0.14s ease-in-out infinite alternate; }
+.rk-flame .f2 { width: 30px; height: 68px; margin-left: -15px; background: linear-gradient(180deg, #fbbf24, rgba(251, 191, 36, 0.6) 55%, transparent); animation: flameFlick 0.11s ease-in-out infinite alternate-reverse; }
+.rk-flame .f3 { width: 15px; height: 42px; margin-left: -7.5px; background: linear-gradient(180deg, #fffbeb, rgba(255, 251, 235, 0.65) 60%, transparent); }
+.rk-trail { position: absolute; z-index: 1; left: 50%; top: 100%; width: 160px; height: 540px; margin: -8px 0 0 -80px; transform-origin: 50% 0; opacity: 0; filter: blur(7px); clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); background: linear-gradient(180deg, rgba(255, 214, 120, 0.95), rgba(249, 115, 22, 0.5) 28%, rgba(139, 92, 246, 0.3) 62%, transparent); }
+
+.mfx-ring { position: absolute; left: 0; top: 0; width: 120px; height: 120px; margin: -60px 0 0 -60px; border-radius: 50%; border: 2px solid #fbbf24; opacity: 0; box-shadow: 0 0 22px rgba(251, 191, 36, 0.6), inset 0 0 22px rgba(251, 191, 36, 0.35); }
+.mfx-ring:nth-of-type(2) { border-color: #8b5cf6; box-shadow: 0 0 22px rgba(139, 92, 246, 0.7), inset 0 0 22px rgba(139, 92, 246, 0.4); }
+.mfx-ring:nth-of-type(3) { border-color: #22d3ee; box-shadow: 0 0 22px rgba(34, 211, 238, 0.7), inset 0 0 22px rgba(34, 211, 238, 0.4); }
+.mfx-burst { position: absolute; left: 0; top: 0; width: 760px; height: 760px; margin: -380px 0 0 -380px; border-radius: 50%; opacity: 0; background: repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.6) 0 1.6deg, transparent 1.6deg 9deg); -webkit-mask-image: radial-gradient(circle, #000 6%, transparent 66%); mask-image: radial-gradient(circle, #000 6%, transparent 66%); }
+.mfx-flash { position: absolute; left: 0; top: 0; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, rgba(255, 236, 190, 0.95), rgba(139, 92, 246, 0.45) 32%, transparent 66%); }
+.mfx-spark { position: absolute; left: 0; top: 0; border-radius: 50%; pointer-events: none; box-shadow: 0 0 8px currentColor; }
+
+@keyframes flameFlick { from { transform: scale(0.92, 0.96); } to { transform: scale(1.06, 1.06); } }

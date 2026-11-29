@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/react'
 import { useEffect, useRef } from 'react'
 import LangTransition from './components/fx/LangTransition'
+import MailFX from './components/fx/MailFX'
 import { useLang } from './i18n'
 import Boot from './boot/Boot'
 import { useBoot } from './boot/BootProvider'
@@ -51,6 +52,7 @@ export default function App() {
       </div>
       <BackToTop />
       <LangTransition />
+      <MailFX />
       <Boot />
       <Analytics />
     </>

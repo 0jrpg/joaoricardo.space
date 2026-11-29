@@ -61,6 +61,8 @@ Tudo foi escrito **sem biblioteca de animação nem de UI**. Cada efeito é CSS 
 | 🧊 | **Cards de vidro** | Spotlight que segue o mouse, inclinação 3D e borda de gradiente girando |
 | 🧲 | **Botões magnéticos** | São "puxados" pelo mouse, com ripple e brilho no clique |
 | 🖥️ | **Terminal da Alpha** | Digita código `.alf` com sintaxe colorida |
+| 🚀 | **Carta-foguete** | Ao enviar a mensagem, a carta vira foguete e decola do botão. O "fogo" se abre em cone, com anéis de choque, faíscas e um clarão de raios |
+| ✉️ | **Envelope e caneta** | Ao clicar em qualquer link de e-mail, o ícone sai do lugar, voa ao centro, a carta abre e uma caneta escreve "Abrindo seu app de e-mail…" |
 | 🌍 | **PT · EN · ES** | Troca de idioma com cortina animada, sem perder o que foi digitado no formulário |
 | 📱 | **Responsivo** | Menu mobile em círculo, cabeçalho que esconde ao rolar, tudo testado até 390px |
 
@@ -72,11 +74,11 @@ Tudo foi escrito **sem biblioteca de animação nem de UI**. Cada efeito é CSS 
 
 | Linguagem | Onde é usada | Arquivos | Linhas | % |
 |---|---|:-:|:-:|---|
-| **TypeScript + JSX (TSX)** | Componentes React | 31 | ~1.540 | `████████████░░░░░░░░` 59% |
-| **CSS** | Estilos e animações | 10 | ~600 | `█████░░░░░░░░░░░░░░░` 23% |
-| **TypeScript (TS)** | Hooks, dados, i18n, utilitários | 12 | ~430 | `███░░░░░░░░░░░░░░░░░` 16% |
-| **JavaScript (ESM)** | Script que baixa a fonte Space Grotesk | 1 | ~30 | `░░░░░░░░░░░░░░░░░░░░` 1% |
-| **HTML** | `index.html` (metadados, favicon, preload) | 1 | ~25 | `░░░░░░░░░░░░░░░░░░░░` 1% |
+| **TypeScript + JSX (TSX)** | Componentes React | 32 | ~1.880 | `████████████░░░░░░░░` 60% |
+| **CSS** | Estilos e animações | 11 | ~630 | `████░░░░░░░░░░░░░░░░` 20% |
+| **TypeScript (TS)** | Hooks, dados, i18n, utilitários e config do Vite | 14 | ~490 | `███░░░░░░░░░░░░░░░░░` 16% |
+| **JavaScript (ESM)** | Scripts de build (`baixar-space-grotesk`, `preparar-cdn`) | 2 | ~50 | `░░░░░░░░░░░░░░░░░░░░` 2% |
+| **HTML** | `index.html` (metadados, favicon, preload, rede de segurança) | 1 | ~60 | `░░░░░░░░░░░░░░░░░░░░` 2% |
 
 > As linhas do CSS são densas (várias regras por linha), então ele pesa mais do que o número mostra. Valores aproximados, contados em `src/`, `scripts/` e `index.html`.
 
@@ -138,7 +140,7 @@ Sem Framer Motion, GSAP nem nada parecido. É a plataforma web pura:
 | `background-clip: text` + `-webkit-text-stroke` | Títulos com gradiente e contorno |
 | `mask-composite` | Borda de gradiente dos cards |
 | `backdrop-filter` | Efeito vidro |
-| **Web Animations API** | Partículas ao clicar |
+| **Web Animations API** | Partículas ao clicar, troca de idioma, envelope + caneta e carta-foguete (sequências com `await`) |
 | `matchMedia` | Respeitar `prefers-reduced-motion` |
 | **CSS counters** | Numeração de linhas do terminal |
 
@@ -170,23 +172,26 @@ Os textos ficam em `src/i18n/dictionary.ts`, e o TypeScript garante que os três
 src/
 ├─ 💀 boot/            Abertura: BootProvider (linha do tempo), Boot (overlay), Skeleton
 ├─ 🧩 components/
-│  ├─ 🌌 fx/           Starfield, CursorGlow, BackgroundFX, ScrollProgress, BackToTop, LangTransition
+│  ├─ 🌌 fx/           Starfield, CursorGlow, BackgroundFX, ScrollProgress, BackToTop, LangTransition, MailFX
 │  ├─ 🧭 layout/       Header, MobileMenu, LangSwitch, SideSocial, Footer
 │  ├─ 📄 sections/     Hero, Marquee, Stats, Stack, Projects, Alpha, Contact
 │  └─ 🎛️ ui/           Reveal, SplitText, Title, Card, Button, Magnetic, Icons
 ├─ 🗃️ data/            site (links e tempos), projects, stack
 ├─ 🪝 hooks/           useInView, useTyped, useTypewriter, useCountUp, useActiveSection, useReducedMotion
 ├─ 🌍 i18n/            dictionary (PT/EN/ES) + provider
-├─ 🔧 lib/             photo (foto com plano B), css (helper de custom properties)
+├─ 🔧 lib/             photo (foto no CDN), css (helper de custom properties), mailFx (liga os botões às animações de e-mail)
 └─ 🎨 styles/          fonts, tokens, base, background, boot, layout, hero, sections, motion
-scripts/               baixar-space-grotesk.mjs
+scripts/
+├─ baixar-space-grotesk.mjs   baixa a fonte Space Grotesk
+└─ preparar-cdn.mjs           junta em cdn-upload/ o que precisa subir no CDN
+vite.config.ts         build apontando para o CDN (app.js e app.css na raiz)
 ```
 
 ---
 
 ## ☁️ CDN
 
-Todos os arquivos estáticos vêm de `https://cdn.files.joaoricardo.space/<arquivo>`, na raiz, sem pastas. A base está em `src/data/site.ts` (`CDN` e `cdn()`).
+**Tudo que o site carrega vem de `https://cdn.files.joaoricardo.space/<arquivo>`**, na raiz, sem pastas: foto, ícones, SVGs, fontes, **JS e CSS**. A base está em `src/data/site.ts` (`CDN` e `cdn()`) e no `vite.config.ts` (`base`).
 
 <details>
 <summary><b>📦 Ver a lista completa de arquivos</b></summary>
@@ -196,16 +201,38 @@ Todos os arquivos estáticos vêm de `https://cdn.files.joaoricardo.space/<arqui
 | Tipo | Arquivos |
 |---|---|
 | 🖼️ Foto | `joao-ricardo.jpeg` |
-| 🌐 Site | `favicon.svg`, `grain.svg` |
+| 🌐 Site | `favicon.svg`, `grain.svg`, `pen.svg`, `rocket-letter.svg` |
 | 🚩 Bandeiras | `flag-br.svg`, `flag-us.svg`, `flag-es.svg` |
 | 🔣 Ícones | `icon-github`, `icon-mail`, `icon-arrow`, `icon-arrow-up`, `icon-copy`, `icon-check`, `icon-send`, `icon-globe`, `icon-database`, `icon-code` (todos `.svg`) |
 | 🔤 Inter | `inter-400.woff`, `inter-500.woff`, `inter-600.woff`, `inter-700.woff` |
 | 🔤 JetBrains Mono | `jetbrains-mono-400.woff`, `jetbrains-mono-700.woff` |
 | 🔤 Space Grotesk | `space-grotesk-500.woff2`, `space-grotesk-600.woff2`, `space-grotesk-700.woff2` (gerados por `node scripts/baixar-space-grotesk.mjs`) |
+| ⚙️ Código do site | `app.js`, `app.css` (gerados pelo build: **`npm run build:cdn`**) |
 
 </details>
 
-> ⚠️ **CORS:** para o navegador aceitar as **fontes** do CDN, ele precisa responder com `Access-Control-Allow-Origin: *`. Sem isso o site usa a fonte do sistema e continua funcionando. Imagens e ícones (`<img>`) não precisam disso.
+### 🚢 Fluxo de deploy
+
+```mermaid
+flowchart LR
+  A["💻 npm run build:cdn"] --> B["📁 cdn-upload/<br/>app.js + app.css"]
+  B --> C["☁️ Enviar para o CDN"]
+  C --> D["🚀 Deploy na Vercel<br/>(só o index.html)"]
+```
+
+1. Rode `npm run build:cdn`. Ele gera `dist/` e junta em `cdn-upload/` os arquivos que vão para o CDN.
+2. Envie o conteúdo de `cdn-upload/` para a raiz do CDN, **substituindo** `app.js` e `app.css`.
+3. Faça o deploy na Vercel.
+
+Cada build coloca um `?v=<id>` no link do `app.js` e do `app.css` dentro do `index.html`, para o navegador não usar uma versão antiga em cache.
+
+### 🛟 Rede de segurança
+
+O `index.html` tem um pequeno script que, se o `app.js` ou o `app.css` falharem no CDN (fora do ar, sem CORS...), carrega a cópia de mesmo nome que a Vercel publica junto com o site. Assim o site nunca fica em branco.
+
+### ⚠️ CORS (obrigatório)
+
+Como o `app.js` é um módulo e as fontes são de outro domínio, o CDN **precisa** responder com `Access-Control-Allow-Origin: *`. Sem isso, o JS e o CSS caem na rede de segurança, as fontes usam a do sistema, e só as imagens (`<img>`) carregam normalmente.
 
 <details>
 <summary><b>🔧 Como ativar o CORS</b></summary>
@@ -228,17 +255,23 @@ Vercel (`vercel.json`):
 { "headers": [{ "source": "/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }] }
 ```
 
-Confira também os tipos servidos: `.svg` → `image/svg+xml`, `.woff` → `font/woff`, `.woff2` → `font/woff2`.
+Confira também os tipos servidos: `.js` → `text/javascript`, `.css` → `text/css`, `.svg` → `image/svg+xml`, `.woff` → `font/woff`, `.woff2` → `font/woff2`.
 
 </details>
 
-**Fora do CDN:** o JS e o CSS gerados pelo build (os nomes têm hash e mudam a cada deploy) e o `index.html` ficam na Vercel. Dois SVGs animados ficam inline de propósito: o anel do botão "voltar ao topo" e o logo da abertura.
+### 📌 O que não pode sair da Vercel
+
+- **`index.html`**: é a página que o navegador abre primeiro.
+- **`/.well-known/discord`**: precisa ficar no domínio principal.
+- **Analytics**: o `@vercel/analytics` usa um endereço da própria Vercel (`/_vercel/insights`); em outro domínio ele deixa de contar os acessos.
+- Dois SVGs animados ficam inline de propósito: o anel do botão "voltar ao topo" e o logo da abertura.
 
 ---
 
 ## ♿ Acessibilidade
 
-- 🐢 **`prefers-reduced-motion`**: quem desativa animações no sistema recebe o site sem movimento.
+- 🐢 **`prefers-reduced-motion`**: quem desativa animações no sistema recebe o site sem movimento (os links de e-mail e o envio abrem o app direto, sem animação).
+- ⏭️ As animações de e-mail podem ser puladas com um clique ou a tecla Esc.
 - ⌨️ **`inert`** na página enquanto o skeleton está na tela.
 - 🗣️ Título em letras separadas tem versão `sr-only` com o texto inteiro para leitores de tela.
 - 🎯 `:focus-visible` com contorno ciano, `aria-label`, `aria-pressed` e `aria-expanded` nos controles.
@@ -261,7 +294,10 @@ npm run dev
 # 3. build de produção (checa os tipos e gera /dist)
 npm run build
 
-# 4. testar o build
+# 4. build + arquivos prontos para subir no CDN (cdn-upload/)
+npm run build:cdn
+
+# 5. testar o build (carrega app.js/app.css do CDN)
 npm run preview
 ```
 
@@ -277,8 +313,9 @@ npm run preview
 | Links, e-mail e domínio do CDN | `src/data/site.ts` |
 | Tempo do skeleton e da abertura | `BOOT` em `src/data/site.ts` |
 | Tempo da animação de idioma | `LANG_FX` em `src/data/site.ts` |
+| Animações de e-mail (tempos e trajetória) | `src/components/fx/MailFX.tsx` e `src/styles/mailfx.css` |
 | Cores e fontes | `src/styles/tokens.css` e `src/styles/fonts.css` |
-| Foto de perfil | `joao-ricardo.jpeg` no CDN (ou `src/images/` como plano B) |
+| Foto de perfil | `joao-ricardo.jpeg` no CDN |
 
 ---
 

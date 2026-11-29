@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:cdn": "npm run build && node scripts/preparar-cdn.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

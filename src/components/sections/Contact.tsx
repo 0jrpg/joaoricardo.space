@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import { EDUCATURDI_SITE, EMAIL, GITHUB } from '../../data/site'
 import { useLang } from '../../i18n'
+import { playMailFx } from '../../lib/mailFx'
 import Button from '../ui/Button'
 import Card from '../ui/Card'
 import { ArrowIcon, CheckIcon, CopyIcon, GithubIcon, MailIcon, SendIcon } from '../ui/Icons'
@@ -40,10 +41,16 @@ export default function Contact() {
   // Sem servidor: o envio abre o app de e-mail já preenchido.
   const submit = (e: FormEvent) => {
     e.preventDefault()
-    notify(t.contact.opening)
     const subject = `${t.contact.subject} — ${name}`
     const body = `${msg}\n\n${name}\n${from}`
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const go = () => {
+      notify(t.contact.opening)
+      window.location.href = href
+    }
+    // A carta vira foguete e decola do botão; quando ele some, abre o app de e-mail.
+    const btn = e.currentTarget.querySelector('button[type="submit"]')
+    if (!btn || !playMailFx({ kind: 'rocket', origin: btn.getBoundingClientRect(), done: go })) go()
   }
 
   return (

@@ -14,6 +14,37 @@
     <link rel="preconnect" href="https://cdn.files.joaoricardo.space" crossorigin />
     <link rel="preload" href="https://cdn.files.joaoricardo.space/inter-400.woff" as="font" type="font/woff" crossorigin />
     <link rel="preload" href="https://cdn.files.joaoricardo.space/inter-700.woff" as="font" type="font/woff" crossorigin />
+    <!--
+      Rede de segurança: o app.js e o app.css são carregados do CDN. Se o CDN estiver fora do ar ou sem CORS,
+      o navegador carrega a cópia do mesmo nome que a Vercel publica junto com o site.
+    -->
+    <script>
+      window.addEventListener(
+        'error',
+        function (e) {
+          var t = e.target
+          if (!t || !t.tagName || (t.dataset && t.dataset.fb)) return
+          var url = t.src || t.href
+          if (!url || url.indexOf('cdn.files.joaoricardo.space') < 0) return
+          var u = new URL(url)
+          var el
+          if (t.tagName === 'SCRIPT') {
+            el = document.createElement('script')
+            el.type = 'module'
+            el.src = u.pathname + u.search
+          } else if (t.tagName === 'LINK' && t.rel === 'stylesheet') {
+            el = document.createElement('link')
+            el.rel = 'stylesheet'
+            el.href = u.pathname + u.search
+          }
+          if (el) {
+            el.dataset.fb = '1'
+            document.head.appendChild(el)
+          }
+        },
+        true
+      )
+    </script>
     <!-- evita o "flash" branco antes do JS carregar -->
     <style>html,body{background:#04050a;margin:0}</style>
   </head>
