@@ -1,0 +1,157 @@
+LicenseRef-JoaoRicardo-IOPL-1.0
+LICENÇA DE INSPIRAÇÃO — TODOS OS DIREITOS RESERVADOS
+INSPIRATION-ONLY LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 João Ricardo Pontes Garbelini
+Projeto / Project: joaoricardo.space
+Contato / Contact: mail@joaoricardo.space
+
+════════════════════════════════════════════════════════════════════
+  PORTUGUÊS
+════════════════════════════════════════════════════════════════════
+
+Este código é público para ser LIDO e para servir de INSPIRAÇÃO. Ele NÃO é
+software livre nem de código aberto. Nenhuma licença de uso, cópia ou
+distribuição é concedida, exceto o que está expressamente escrito abaixo.
+
+1. O QUE VOCÊ PODE FAZER
+   a) Ler, estudar e aprender com o código.
+   b) Se inspirar nas ideias, nos conceitos, na organização geral e nas
+      técnicas, escrevendo o SEU PRÓPRIO código, do zero, com a SUA própria
+      implementação.
+   c) Rodar uma cópia local, de forma privada, apenas para estudar ou avaliar,
+      sem publicá-la nem compartilhá-la.
+   d) Usar os recursos que a plataforma onde o código está hospedado (por
+      exemplo, o GitHub) oferece a qualquer visitante, nos termos dessa
+      plataforma, como visualizar e criar um fork dentro dela. O fork continua
+      sujeito a esta licença.
+
+2. O QUE VOCÊ NÃO PODE FAZER (sem autorização por escrito)
+   a) Copiar o código, no todo ou em parte, incluindo trechos, funções,
+      componentes, hooks, estilos (CSS), animações, textos e estrutura de
+      arquivos.
+   b) Reescrever o código "linha por linha", trocar nomes de variáveis, portar
+      para outra linguagem ou framework, ou de outra forma criar uma obra que
+      seja derivada ou substancialmente semelhante a ele.
+   c) Modificar, publicar, distribuir, sublicenciar, vender, alugar ou usar o
+      código ou qualquer derivado dele, seja de forma gratuita ou comercial.
+   d) Usar o projeto como template, modelo ou ponto de partida de outro site ou
+      aplicativo, ou hospedar uma versão própria dele.
+   e) Usar o código para treinar modelos de inteligência artificial ou para
+      montar bases de dados de código.
+   f) Remover ou alterar avisos de direitos autorais, esta licença ou qualquer
+      indicação de autoria.
+
+3. O QUE É INSPIRAÇÃO E O QUE É CÓPIA
+   Ideias, conceitos e técnicas gerais (por exemplo, "um skeleton screen antes
+   da página", "um céu estrelado em canvas") não pertencem a ninguém, e você
+   pode usá-los livremente. O que é protegido é a expressão concreta deles
+   neste projeto: o código-fonte, os estilos, as animações, os textos, as
+   imagens e a combinação e organização de tudo isso. Se você precisa olhar para
+   o código ao lado enquanto escreve o seu, ou se o resultado é reconhecível
+   como o mesmo código, isso é cópia, e não inspiração.
+
+4. IDENTIDADE E CONTEÚDO PESSOAL
+   O nome "João Ricardo", "JoãoRicardo.space", a foto, os textos, as descrições
+   de projetos e a identidade visual deste site são de uso exclusivo do autor.
+   Os arquivos hospedados em cdn.files.joaoricardo.space (imagens, ícones,
+   SVGs e demais arquivos criados para o site) também estão cobertos por esta
+   licença. Não é permitido usá-los em outros projetos, nem se passar pelo autor.
+
+5. COMPONENTES DE TERCEIROS
+   Esta licença NÃO cobre software e recursos de terceiros usados no projeto,
+   como React, React DOM, Vite, TypeScript, @vercel/analytics e as fontes Inter,
+   JetBrains Mono e Space Grotesk. Cada um segue a sua própria licença, que
+   continua valendo normalmente.
+
+6. AUTORIZAÇÃO
+   Para qualquer uso além do que a seção 1 permite, peça autorização por
+   escrito em mail@joaoricardo.space. Sem autorização escrita do autor, o que
+   não está permitido continua proibido.
+
+7. VIOLAÇÃO
+   Qualquer descumprimento encerra automaticamente os direitos concedidos na
+   seção 1 e permite ao autor tomar as medidas cabíveis, como pedir a remoção do
+   conteúdo copiado e buscar reparação pelos meios legais.
+
+8. SEM GARANTIA
+   O código é fornecido "no estado em que se encontra", sem garantia de nenhum
+   tipo. O autor não se responsabiliza por danos decorrentes do seu uso.
+
+9. LEI APLICÁVEL
+   Esta licença é regida pelas leis da República Federativa do Brasil,
+   incluindo a Lei de Direitos Autorais (Lei nº 9.610/1998).
+
+════════════════════════════════════════════════════════════════════
+  ENGLISH
+════════════════════════════════════════════════════════════════════
+
+This code is public to be READ and to serve as INSPIRATION. It is NOT free or
+open-source software. No license to use, copy or distribute is granted, except
+what is expressly written below.
+
+1. WHAT YOU MAY DO
+   a) Read, study and learn from the code.
+   b) Draw inspiration from the ideas, concepts, general organization and
+      techniques, by writing YOUR OWN code, from scratch, with YOUR OWN
+      implementation.
+   c) Run a local copy, privately, solely to study or evaluate it, without
+      publishing or sharing it.
+   d) Use the features that the hosting platform (for example, GitHub) gives
+      every visitor, under that platform's terms, such as viewing and forking
+      within it. A fork remains subject to this license.
+
+2. WHAT YOU MAY NOT DO (without written permission)
+   a) Copy the code, in whole or in part, including snippets, functions,
+      components, hooks, styles (CSS), animations, text and file structure.
+   b) Rewrite the code "line by line", rename variables, port it to another
+      language or framework, or otherwise create a work that is derived from or
+      substantially similar to it.
+   c) Modify, publish, distribute, sublicense, sell, rent or use the code or any
+      derivative of it, whether free of charge or commercially.
+   d) Use the project as a template, boilerplate or starting point for another
+      website or app, or host your own version of it.
+   e) Use the code to train artificial intelligence models or to build code
+      datasets.
+   f) Remove or alter copyright notices, this license or any attribution.
+
+3. INSPIRATION VS. COPYING
+   General ideas, concepts and techniques (for example, "a skeleton screen
+   before the page", "a starfield on a canvas") belong to no one, and you may use
+   them freely. What is protected is their concrete expression in this project:
+   the source code, styles, animations, text, images, and the combination and
+   arrangement of all of these. If you need to keep this code open beside you
+   while writing yours, or if the result is recognizable as the same code, that
+   is copying, not inspiration.
+
+4. IDENTITY AND PERSONAL CONTENT
+   The name "João Ricardo", "JoãoRicardo.space", the photo, the texts, the
+   project descriptions and the visual identity of this site are for the
+   author's exclusive use. The files hosted at cdn.files.joaoricardo.space
+   (images, icons, SVGs and other files created for the site) are also covered by
+   this license. You may not use them in other projects, nor impersonate the
+   author.
+
+5. THIRD-PARTY COMPONENTS
+   This license does NOT cover third-party software and resources used in the
+   project, such as React, React DOM, Vite, TypeScript, @vercel/analytics and
+   the fonts Inter, JetBrains Mono and Space Grotesk. Each one remains under its
+   own license, which continues to apply normally.
+
+6. PERMISSION
+   For any use beyond what section 1 allows, ask for written permission at
+   mail@joaoricardo.space. Without the author's written permission, whatever is
+   not allowed remains prohibited.
+
+7. BREACH
+   Any breach automatically terminates the rights granted in section 1 and
+   allows the author to take appropriate action, such as requesting removal of
+   the copied content and seeking remedies through legal means.
+
+8. NO WARRANTY
+   The code is provided "as is", without warranty of any kind. The author is not
+   liable for any damages arising from its use.
+
+9. GOVERNING LAW
+   This license is governed by the laws of the Federative Republic of Brazil,
+   including the Copyright Act (Law No. 9,610/1998).
