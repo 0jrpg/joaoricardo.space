@@ -1,0 +1,52 @@
+/*
+  ===== Liquid glass: SÓ nas barras e botões =====
+  Barra do topo, "trilhos" de seleção (menu e idioma), botões, botão de menu, copiar e voltar ao topo.
+  Cards, números e terminal ficam sólidos de propósito.
+*/
+:root {
+  --lg-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05));
+  --lg-fill-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.09));
+  /* borda "de vidro": brilho forte em cima, fraco embaixo e nas laterais */
+  --lg-edge: inset 0 1.5px 0 rgba(255, 255, 255, 0.55), inset 0 -1.5px 0 rgba(255, 255, 255, 0.12), inset 1.5px 0 0 rgba(255, 255, 255, 0.2), inset -1.5px 0 0 rgba(255, 255, 255, 0.08), inset 0 0 24px rgba(255, 255, 255, 0.06);
+  --lg-blur: blur(18px) saturate(1.9) brightness(1.1);
+}
+
+/* 1) Base de vidro (o reflexo --gx/--gy segue o mouse: useGlassLight) */
+.header-bar, .pill, .burger, .btn:not(.btn-solid), .copy-btn, .to-top, .btn-box, .mm-social a, .nav-ind, .lang-thumb {
+  position: relative;
+  background: radial-gradient(130px circle at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, 0.3), transparent 70%), var(--lg-fill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
+  box-shadow: var(--lg-edge), 0 12px 32px -12px rgba(0, 0, 0, 0.6);
+  color: var(--text);
+}
+.to-top { position: fixed; } /* continua flutuando */
+.nav-ind, .lang-thumb { position: absolute; }
+
+/* 2) Hover: o vidro "acende" */
+.pill:hover, .btn:not(.btn-solid):hover, .copy-btn:hover, .btn-box:hover, .burger:hover, .to-top:hover, .mm-social a:hover {
+  background: radial-gradient(150px circle at var(--gx, 30%) var(--gy, 0%), rgba(255, 255, 255, 0.42), transparent 70%), var(--lg-fill-hover);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+/* 3) Peças que ficam em cima de vidro: pílulas de seleção com tom violeta/ciano; os "trilhos" ficam foscos */
+.nav-ind, .lang-thumb {
+  background: radial-gradient(110px circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, 0.32), transparent 70%), linear-gradient(110deg, rgba(139, 92, 246, 0.5), rgba(34, 211, 238, 0.32));
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.nav, .lang { background: rgba(4, 5, 12, 0.35); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35); }
+
+/* 4) Variações */
+.pill { color: #fff; }
+.pill:hover { box-shadow: var(--lg-edge), 0 14px 36px -10px rgba(139, 92, 246, 0.8); }
+.btn.btn-dotted { border: 1.5px dashed rgba(34, 211, 238, 0.6); }
+.btn-box { border: 1px dashed rgba(34, 211, 238, 0.5); }
+.copy-btn.ok { background: var(--mint); border-color: var(--mint); box-shadow: 0 0 22px -4px var(--mint); }
+
+/* 5) Botão sólido (gradiente): ganha o brilho de vidro por cima, sem perder a cor */
+.btn-solid { border: 1px solid rgba(255, 255, 255, 0.38); box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.75), inset 0 -2px 8px rgba(0, 0, 0, 0.18), 0 12px 40px -12px rgba(139, 92, 246, 0.85); }
+.btn-solid::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 52%); }
+
+/* Pressionar "afunda" o vidro */
+.pill:active, .copy-btn:active, .burger:active, .to-top:active, .btn-box:active, .mm-social a:active { transform: scale(0.95); }

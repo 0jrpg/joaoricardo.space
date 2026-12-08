@@ -2,6 +2,7 @@ import { Analytics } from '@vercel/analytics/react'
 import { useEffect, useRef } from 'react'
 import LangTransition from './components/fx/LangTransition'
 import MailFX from './components/fx/MailFX'
+import { useGlassLight } from './hooks/useGlassLight'
 import { useLang } from './i18n'
 import Boot from './boot/Boot'
 import { useBoot } from './boot/BootProvider'
@@ -22,6 +23,7 @@ import Stats from './components/sections/Stats'
 export default function App() {
   const { ready } = useBoot()
   const { lang } = useLang()
+  useGlassLight()
   const page = useRef<HTMLDivElement>(null)
 
   // Enquanto o skeleton está na tela, a página por trás não recebe foco (teclado/leitor de tela).

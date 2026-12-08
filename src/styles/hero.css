@@ -27,7 +27,7 @@
 .ring.r2 { inset: 11%; border: 1px solid rgba(139, 92, 246, 0.35); animation: spin 40s linear infinite reverse; }
 .orbit { position: absolute; inset: 0; animation: spin 30s linear infinite; }
 .orbit-chip { position: absolute; top: 50%; left: 50%; width: 0; height: 0; transform: rotate(var(--a)) translateX(calc(var(--s) / 2)); }
-.orbit-chip span { position: absolute; left: 0; top: 0; translate: -50% -50%; padding: 7px 14px; border-radius: 999px; font: 600 0.78rem var(--font-mono); white-space: nowrap; background: rgba(10, 12, 26, 0.8); border: 1px solid var(--line-2); backdrop-filter: blur(10px); box-shadow: 0 8px 28px -8px rgba(139, 92, 246, 0.7); animation: counter 30s linear infinite; }
+.orbit-chip span { position: absolute; left: 0; top: 0; translate: -50% -50%; padding: 7px 14px; border-radius: 999px; font: 600 0.78rem var(--font-mono); white-space: nowrap; background: rgba(10, 12, 26, 0.8); border: 1px solid var(--line-2); box-shadow: 0 8px 28px -8px rgba(139, 92, 246, 0.7); animation: counter 30s linear infinite; }
 
 .ph-frame { position: absolute; inset: 17%; border-radius: 50%; padding: 6px; background: conic-gradient(from var(--ang), #8b5cf6, #22d3ee, #5eead4, #8b5cf6); animation: ang 6s linear infinite, float 6s ease-in-out infinite; }
 .avatar { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #0b0e1c; border: 4px solid #04050a; }

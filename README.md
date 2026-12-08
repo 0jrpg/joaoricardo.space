@@ -44,7 +44,7 @@
 
 ## 🚀 Sobre
 
-Este é o código do meu site pessoal: uma página única (SPA) com tema espacial, vidro translúcido e gradiente **violeta → ciano → menta**.
+Este é o código do meu site pessoal: uma página única (SPA) com tema espacial, *liquid glass* nas barras e botões e gradiente **violeta → ciano → menta**.
 
 Tudo foi escrito **sem biblioteca de animação nem de UI**. Cada efeito é CSS moderno ou um hook de React feito aqui mesmo. As únicas dependências de runtime são `react`, `react-dom` e `@vercel/analytics`.
 
@@ -58,7 +58,8 @@ Tudo foi escrito **sem biblioteca de animação nem de UI**. Cada efeito é CSS 
 | 🎭 | **Abertura em 3 atos** | Skeleton → logo desenhado em SVG → cortina de 7 faixas que sobe |
 | 🌌 | **Fundo vivo** | Céu estrelado em canvas, constelações perto do cursor, estrelas cadentes e aurora flutuante |
 | 🔤 | **Texto animado** | Letras que sobem uma a uma, texto digitado em loop e contadores |
-| 🧊 | **Cards de vidro** | Spotlight que segue o mouse, inclinação 3D e borda de gradiente girando |
+| 🪟 | **Liquid glass** | Só nas barras e botões: desfoque, borda brilhante e um reflexo que segue o mouse |
+| 🧊 | **Cards** | Painéis sólidos com spotlight que segue o mouse, inclinação 3D e borda de gradiente girando |
 | 🧲 | **Botões magnéticos** | São "puxados" pelo mouse, com ripple e brilho no clique |
 | 🖥️ | **Terminal da Alpha** | Digita código `.alf` com sintaxe colorida |
 | 🚀 | **Carta-foguete** | Ao enviar a mensagem, a carta vira foguete e decola do botão. O "fogo" se abre em cone, com anéis de choque, faíscas e um clarão de raios |
@@ -139,14 +140,14 @@ Sem Framer Motion, GSAP nem nada parecido. É a plataforma web pura:
 | `clip-path: circle()` | Menu mobile que abre como um círculo |
 | `background-clip: text` + `-webkit-text-stroke` | Títulos com gradiente e contorno |
 | `mask-composite` | Borda de gradiente dos cards |
-| `backdrop-filter` | Efeito vidro |
+| `backdrop-filter` + `box-shadow` inset | Liquid glass (barra do topo, botões, pílulas de seleção) |
 | **Web Animations API** | Partículas ao clicar, troca de idioma, envelope + caneta e carta-foguete (sequências com `await`) |
 | `matchMedia` | Respeitar `prefers-reduced-motion` |
 | **CSS counters** | Numeração de linhas do terminal |
 
 ### 🪝 Hooks próprios
 
-`useInView` · `useTyped` · `useTypewriter` · `useCountUp` · `useActiveSection` · `useReducedMotion`
+`useInView` · `useTyped` · `useTypewriter` · `useCountUp` · `useActiveSection` · `useGlassLight` · `useReducedMotion`
 
 ---
 
@@ -180,7 +181,7 @@ src/
 ├─ 🪝 hooks/           useInView, useTyped, useTypewriter, useCountUp, useActiveSection, useReducedMotion
 ├─ 🌍 i18n/            dictionary (PT/EN/ES) + provider
 ├─ 🔧 lib/             photo (foto no CDN), css (helper de custom properties), mailFx (liga os botões às animações de e-mail)
-└─ 🎨 styles/          fonts, tokens, base, background, boot, layout, hero, sections, motion
+└─ 🎨 styles/          fonts, tokens, base, background, boot, layout, hero, sections, mailfx, glass, motion
 scripts/
 ├─ baixar-space-grotesk.mjs   baixa a fonte Space Grotesk
 └─ preparar-cdn.mjs           junta em cdn-upload/ o que precisa subir no CDN
@@ -315,6 +316,7 @@ npm run preview
 | Tempo da animação de idioma | `LANG_FX` em `src/data/site.ts` |
 | Animações de e-mail (tempos e trajetória) | `src/components/fx/MailFX.tsx` e `src/styles/mailfx.css` |
 | Cores e fontes | `src/styles/tokens.css` e `src/styles/fonts.css` |
+| Intensidade do vidro | variáveis `--lg-*` em `src/styles/glass.css` |
 | Foto de perfil | `joao-ricardo.jpeg` no CDN |
 
 ---
